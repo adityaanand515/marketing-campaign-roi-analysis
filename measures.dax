@@ -1,0 +1,54 @@
+// Reference listing of measures from the supplied semantic model.
+// Full TMDL and formatting are in powerbi-project.zip.
+
+'Total Spend' = SUM(campaigns[Spend])
+
+'% Campaigns Profitable' = AVERAGE(campaigns[Profitable])
+
+'Total Revenue' = SUM(campaigns[RevenueGenerated])
+
+'Total Leads' = SUM(campaigns[LeadsGenerated])
+
+'ROI %' = DIVIDE([Total Revenue] - [Total Spend], [Total Spend])
+
+'Lead to Sale %' = DIVIDE([Total Conversions], [Total Leads])
+
+'Total Conversions' = SUM(campaigns[Conversions])
+
+CPA = DIVIDE([Total Spend], [Total Conversions])
+
+'Net Profit' = [Total Revenue] - [Total Spend]
+
+'Spend Share' = DIVIDE([Total Spend], CALCULATE([Total Spend], ALLSELECTED(campaigns[Channel])))
+
+'Revenue Share' = DIVIDE([Total Revenue], CALCULATE([Total Revenue], ALLSELECTED(campaigns[Channel])))
+
+'Performance Color' = IF([ROI %] >= 0, "#1B7F79", "#C8553D")
+
+'Profit Color' = IF([Net Profit] >= 0, "#1B7F79", "#C8553D")
+
+'ROI Cell Color' = VAR r = [ROI %] RETURN SWITCH(TRUE(), ISBLANK(r), "#F5F8F9", r < -0.5, "#C8553D", r < 0, "#F3D5CD", r < 0.5, "#FFFFFF", r < 1, "#BBDCD7", "#1B7F79")
+
+'Top Profit Rank' = RANKX(ALLSELECTED(campaigns[Campaign Label]), [Net Profit], , DESC, DENSE)
+
+'Bottom Profit Rank' = RANKX(ALLSELECTED(campaigns[Campaign Label]), [Net Profit], , ASC, DENSE)
+
+'Flagged Campaigns' = CALCULATE(DISTINCTCOUNT(campaigns[CampaignID]), campaigns[LeadFlag] = "High leads, low sales")
+
+'Current Budget' = [Total Spend]
+
+'Recommended Budget' = VAR pool = CALCULATE([Total Spend], ALLSELECTED(campaigns[Channel])) VAR channels = ALLSELECTED(campaigns[Channel]) VAR best = TOPN(1, channels, CALCULATE([ROI %]), DESC, campaigns[Channel], ASC) RETURN SUMX(VALUES(campaigns[Channel]), VAR ch = campaigns[Channel] RETURN CALCULATE([Total Spend]) * 0.9 + IF(CONTAINS(best, campaigns[Channel], ch), pool * 0.1, 0))
+
+'Budget Change' = [Recommended Budget] - [Current Budget]
+
+'Budget Change %' = DIVIDE([Budget Change], [Current Budget])
+
+'Projected Revenue' = SUMX(VALUES(campaigns[Channel]), [Recommended Budget] * DIVIDE([Total Revenue], [Total Spend]))
+
+'Projected ROI' = DIVIDE([Projected Revenue] - [Recommended Budget], [Recommended Budget])
+
+'Conservative ROI' = DIVIDE([Projected Revenue] * 0.9 - [Recommended Budget], [Recommended Budget])
+
+'Optimistic ROI' = DIVIDE([Projected Revenue] * 1.1 - [Recommended Budget], [Recommended Budget])
+
+'ROI Cell Font' = IF([ROI %] >= 1 || [ROI %] < -0.5, "#FFFFFF", "#1F2D3D")

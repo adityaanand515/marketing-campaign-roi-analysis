@@ -1,0 +1,26 @@
+# Local environments and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Generated analysis and local Power BI state
+analysis/output/
+**/.pbi/
+*.abf
+*.pbix.autosave
+*.pbix.lock
+*.tmp
+~$*
+
+# OS and editors
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/

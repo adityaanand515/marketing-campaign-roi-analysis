@@ -1,0 +1,11 @@
+* text=auto
+*.md text eol=lf
+*.py text eol=lf
+*.csv text eol=lf
+*.dax text eol=lf
+*.tmdl text eol=lf
+*.json text eol=lf
+*.pbip text eol=lf
+*.pdf binary
+*.png binary
+*.zip binary
