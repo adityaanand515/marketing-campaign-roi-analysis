@@ -9,3 +9,4 @@
 *.pdf binary
 *.png binary
 *.zip binary
+analyze.py linguist-detectable=false
